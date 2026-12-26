@@ -1,0 +1,23 @@
+# サイト全体の設定。url と baseurl は GitHub Pages が自動で設定するため、書かないでください。
+title: 第1回TAICOワークショップ
+tagline: Tracking Ancient Imprints of Cosmic Origins
+description: 鉱物・隕石・月試料に刻まれた太古の粒子の痕跡から、宇宙線や重元素の起源、惑星の歴史、ダークマターを探る学際型ワークショップ
+lang: ja
+
+# メニュー（上から順に表示）
+nav:
+  - { title: Home, url: / }
+  - { title: Registration, url: /registration }
+  - { title: Program, url: /program }
+  - { title: Participants, url: /participants }
+  - { title: Information, url: /information }
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
