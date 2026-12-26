@@ -1,16 +1,19 @@
 ---
-title: Participants
+layout: default
 ---
-
-# 招待講演者
-
+<h1>招待講演者</h1>
+{%- if page.speakers.size > 0 %}
 <table>
   <thead>
     <tr><th scope="col">Name</th><th scope="col">Affiliation</th></tr>
   </thead>
   <tbody>
-    {%- for person in site.data.speakers %}
+    {%- for person in page.speakers %}
     <tr><td>{{ person.name | escape }}</td><td>{{ person.affiliation | escape }}</td></tr>
     {%- endfor %}
   </tbody>
 </table>
+{%- else %}
+<p>準備中です。</p>
+{%- endif %}
+{{ content }}

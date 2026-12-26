@@ -1,10 +1,23 @@
+{%- comment -%} /workshops/<回>/ の下のページでは、その回の index.md から名称を読み取る {%- endcomment -%}
+{%- assign parts = page.url | split: "/" -%}
+{%- assign ws = nil -%}
+{%- if parts[1] == "workshops" and parts[2] -%}
+  {%- assign base = "/workshops/" | append: parts[2] | append: "/" -%}
+  {%- assign ws = site.pages | where: "url", base | first -%}
+{%- endif -%}
+{%- if ws -%}
+  {%- assign heading = ws.title -%}{%- assign home = base -%}{%- assign nav = site.workshop_nav -%}
+{%- else -%}
+  {%- assign heading = site.title -%}{%- assign home = "/" -%}{%- assign nav = site.nav -%}
+{%- endif -%}
+{%- assign current = page.url | remove: ".html" -%}
 <!doctype html>
 <html lang="{{ site.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- capture page_title %}{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}{% endcapture %}
-  {%- assign canonical = page.url | remove: ".html" | absolute_url %}
+  {%- capture page_title %}{% if page.url == home %}{{ heading }}{% else %}{{ page.title }} | {{ heading }}{% endif %}{% endcapture %}
+  {%- assign canonical = current | absolute_url %}
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ site.description }}">
   <link rel="canonical" href="{{ canonical }}">
@@ -22,18 +35,21 @@
 </head>
 <body>
   <header class="site-header">
+    {%- if ws %}
+    <p class="crumbs"><a href="{{ '/' | relative_url }}">TAICO Collaboration</a> › <a href="{{ '/workshops/' | relative_url }}">Workshops</a></p>
+    {%- endif %}
     <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/logo.png' | relative_url }}" alt="TAICO" width="480" height="151"></a>
     <p class="tagline">{{ site.tagline }}</p>
-    {%- if page.url == "/" %}
-    <h1 class="site-title">{{ site.title }}</h1>
+    {%- if page.url == home %}
+    <h1 class="site-title">{{ heading }}</h1>
     {%- else %}
-    <p class="site-title">{{ site.title }}</p>
+    <p class="site-title">{{ heading }}</p>
     {%- endif %}
     <nav aria-label="メインメニュー">
       <ul>
-        {%- assign current = page.url | remove: ".html" %}
-        {%- for item in site.nav %}
-        <li><a href="{{ item.url | relative_url }}"{% if item.url == current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- for item in nav %}
+        {%- if ws %}{% assign url = base | append: item.path %}{% else %}{% assign url = item.path | prepend: "/" %}{% endif %}
+        <li><a href="{{ url | relative_url }}"{% if url == current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
         {%- endfor %}
       </ul>
     </nav>
@@ -42,6 +58,13 @@
 {{ content }}
   </main>
   <footer class="site-footer">
+    <ul>
+      <li><a href="{{ '/' | relative_url }}">TAICO Collaboration</a></li>
+      {%- assign all = site.pages | where_exp: "p", "p.workshop" | sort: "workshop" | reverse %}
+      {%- for w in all %}
+      <li><a href="{{ w.url | relative_url }}">{{ w.title }}</a></li>
+      {%- endfor %}
+    </ul>
     <img src="{{ '/assets/images/logo-square.png' | relative_url }}" alt="" width="80" height="80">
   </footer>
 </body>

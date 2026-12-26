@@ -1,0 +1,16 @@
+{%- comment -%} workshops/*/index.md から自動生成する一覧。新しい回から順に並ぶ。 {%- endcomment -%}
+{%- assign all = site.pages | where_exp: "p", "p.workshop" | sort: "workshop" | reverse -%}
+{%- assign upcoming = all | where: "upcoming", true -%}
+{%- assign past = all | where_exp: "p", "p.upcoming != true" -%}
+{%- if upcoming.size > 0 %}
+<h2>次回のワークショップ</h2>
+{%- for w in upcoming %}
+<a class="card card-next" href="{{ w.url | relative_url }}"><strong>{{ w.title }}</strong><span>日程: {{ w.dates }}</span><span>会場: {{ w.venue }}</span></a>
+{%- endfor %}
+{%- endif %}
+{%- if past.size > 0 %}
+<h2>過去のワークショップ</h2>
+{%- for w in past %}
+<a class="card" href="{{ w.url | relative_url }}"><strong>{{ w.title }}</strong><span>日程: {{ w.dates }}</span><span>会場: {{ w.venue }}</span></a>
+{%- endfor %}
+{%- endif %}

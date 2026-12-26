@@ -37,6 +37,9 @@ nav a[aria-current] { box-shadow: inset 0 -3px #d9b45b; }
 
 .site-footer { padding: 1.25rem; }
 .site-footer img { display: block; margin: auto; }
+.site-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: .875rem; }
+.site-footer a, .crumbs a { color: #fff; }
+.crumbs { margin: 0; padding: .5rem 1rem 0; font-size: .8rem; text-align: left; }
 
 /* 本文 */
 main { flex: 1; width: 100%; max-width: 64rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
@@ -44,6 +47,14 @@ main h1, main h2 { line-height: 1.4; }
 main h1 { margin: .5rem 0 1rem; font-size: 1.75rem; }
 main h2 { margin: 2.25rem 0 .75rem; font-size: 1.4rem; }
 main > h2:first-child { margin-top: .5rem; }
+
+/* ワークショップ一覧 */
+.card { display: block; margin: 0 0 1rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: .5rem; color: inherit; text-decoration: none; }
+.card strong { display: block; color: var(--link); font-size: 1.1rem; }
+.card span { display: block; font-size: .9rem; }
+.card:hover { background: var(--shade); }
+.card-next { border: 2px solid #b8923c; }
+.card-next strong { font-size: 1.35rem; }
 
 /* 表 */
 table { width: 100%; margin: 0 0 2.5rem; border-collapse: collapse; line-height: 1.6; }

@@ -1,12 +1,10 @@
 ---
-title: Program
+layout: default
 ---
-
-# プログラム
-
-{% for block in site.data.program %}
+<h1>プログラム</h1>
+{%- for block in page.sessions %}
 <table class="program">
-  <caption>{{ block.date }}　{{ block.session }}　座長-{{ block.chair }}</caption>
+  <caption>{{ block.date }}　{{ block.session }}{% if block.chair %}　座長-{{ block.chair }}{% endif %}</caption>
   <tbody>
     {%- for talk in block.talks %}
     <tr>
@@ -17,4 +15,7 @@ title: Program
     {%- endfor %}
   </tbody>
 </table>
-{% endfor %}
+{%- else %}
+<p>準備中です。</p>
+{%- endfor %}
+{{ content }}

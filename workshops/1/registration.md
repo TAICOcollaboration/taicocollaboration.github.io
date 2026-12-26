@@ -1,4 +1,5 @@
 ---
+redirect_from: /registration
 title: Registration
 ---
 
