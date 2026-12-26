@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<h1>プログラム</h1>
+{%- for block in page.sessions %}
+<table class="program">
+  <caption>{{ block.date }}　{{ block.session }}{% if block.chair %}　座長-{{ block.chair }}{% endif %}</caption>
+  <tbody>
+    {%- for talk in block.talks %}
+    <tr>
+      <th class="time" scope="row">{{ talk.time }}</th>
+      <td>{{ talk.title | escape }}</td>
+      <td class="speaker">{{ talk.speaker | escape }}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>
+{%- else %}
+<p>準備中です。</p>
+{%- endfor %}
+{{ content }}

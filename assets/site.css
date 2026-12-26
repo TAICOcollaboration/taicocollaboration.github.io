@@ -1,0 +1,75 @@
+:root {
+  --link: #081694;
+  --line: #ddd;
+  --shade: #f4f5f7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #111;
+  background: #fff;
+  font: 400 1rem/1.8 "Kumbh Sans", "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
+a { color: var(--link); overflow-wrap: anywhere; }
+
+/* ヘッダー・フッター */
+.site-header, .site-footer {
+  background: #020b16 url("images/banner.jpg") center / cover;
+  color: #fff;
+  text-align: center;
+}
+.logo { display: inline-block; margin-top: 1rem; }
+.logo img { display: block; width: 120px; height: auto; }
+.tagline { margin: 0; font-size: .9rem; }
+.site-title { margin: .25rem 1rem 1.75rem; font-size: clamp(1.4rem, 5vw, 2rem); font-weight: 700; line-height: 1.4; }
+
+nav { background: rgb(224 224 224 / 27%); }
+nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .25rem; margin: 0; padding: 0; list-style: none; }
+nav a { display: block; padding: .5rem .75rem; color: #fff; font-size: .9rem; font-weight: 500; text-decoration: none; }
+nav a:hover { background: rgb(193 222 224 / 40%); }
+nav a[aria-current] { box-shadow: inset 0 -3px #d9b45b; }
+
+.site-footer { padding: 1.25rem; }
+.site-footer img { display: block; margin: auto; }
+.site-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.5rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: .875rem; }
+.site-footer a, .crumbs a { color: #fff; }
+.crumbs { margin: 0; padding: .5rem 1rem 0; font-size: .8rem; text-align: left; }
+
+/* 本文 */
+main { flex: 1; width: 100%; max-width: 64rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+main h1, main h2 { line-height: 1.4; }
+main h1 { margin: .5rem 0 1rem; font-size: 1.75rem; }
+main h2 { margin: 2.25rem 0 .75rem; font-size: 1.4rem; }
+main > h2:first-child { margin-top: .5rem; }
+
+/* ワークショップ一覧 */
+.card { display: block; margin: 0 0 1rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: .5rem; color: inherit; text-decoration: none; }
+.card strong { display: block; color: var(--link); font-size: 1.1rem; }
+.card span { display: block; font-size: .9rem; }
+.card:hover { background: var(--shade); }
+.card-next { border: 2px solid #b8923c; }
+.card-next strong { font-size: 1.35rem; }
+
+/* 表 */
+table { width: 100%; margin: 0 0 2.5rem; border-collapse: collapse; line-height: 1.6; }
+caption { padding: .6rem .9rem; border: 1px solid var(--line); border-bottom: 0; background: var(--shade); font-weight: 700; text-align: left; }
+th, td { padding: .6rem .9rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { background: var(--shade); }
+.program .time { width: 8.5rem; white-space: nowrap; font-weight: 400; }
+.program .speaker { width: 15rem; }
+
+/* スマートフォン: プログラムを1講演ずつ縦に並べる */
+@media (max-width: 40rem) {
+  .program, .program caption, .program tbody, .program tr, .program th, .program td { display: block; width: 100%; }
+  .program caption { border-bottom: 1px solid var(--line); }
+  .program tr { padding: .6rem .9rem; border: 1px solid var(--line); border-top: 0; }
+  .program th, .program td { padding: 0; border: 0; }
+  .program .time, .program .speaker { width: 100%; font-size: .875rem; color: #555; }
+  .program td:empty { display: none; }
+}

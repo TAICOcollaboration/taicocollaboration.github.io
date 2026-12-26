@@ -1,0 +1,32 @@
+# サイト全体の設定。url と baseurl は GitHub Pages が自動で設定するため、書かないでください。
+title: TAICO Collaboration
+tagline: Tracking Ancient Imprints of Cosmic Origins
+description: 鉱物・隕石・月試料に刻まれた太古の粒子の痕跡から、宇宙線や重元素の起源、惑星の歴史、ダークマターを探る学際的な取り組み
+lang: ja
+
+# 全体のメニュー。about.md や members.md を作ったら、ここに足します。
+nav:
+  - { title: Home, path: "" }
+  - { title: Workshops, path: workshops/ }
+
+# 各回のワークショップのメニュー（全回共通）
+workshop_nav:
+  - { title: Home, path: "" }
+  - { title: Registration, path: registration }
+  - { title: Program, path: program }
+  - { title: Participants, path: participants }
+  - { title: Information, path: information }
+
+# 旧URL（/program など）を第1回のページへ転送する
+plugins:
+  - jekyll-redirect-from
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
