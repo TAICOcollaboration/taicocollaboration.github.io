@@ -14,7 +14,7 @@
 | 共通のヘッダー、フッター | `_layouts/default.html` |
 | 色、文字の大きさなど | `assets/site.css` |
 
-トップと一覧ページに出るワークショップの一覧は、各回の `index.md` から自動で作られます。
+Workshopsページの一覧は、各回の `index.md` から自動で作られます。
 
 サイト内のリンクは `{{ '/workshops/2/program' | relative_url }}` のように書いてください。Forkで試すときも正しく表示されます。
 
