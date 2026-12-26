@@ -24,6 +24,14 @@ Workshopsページの一覧は、各回の `index.md` から自動で作られ�
 2. `workshops/3/index.md` の `title` と `workshop`（回の番号）を変え、`upcoming: true` を付けます。
 3. 終わった回の `index.md` から `upcoming: true` の行を消します。
 
+## 参加者一覧（Googleフォームと連動）
+
+`workshops/<回>/participants.md` の `attendees_csv` に、氏名と所属だけの「公開用」シートをCSVで「ウェブに公開」したURLを書くと、Participantsページに自動で表示されます。
+
+- 1行目は見出し、A列は氏名、B列は所属です。
+- 「ドキュメント全体」は公開しないでください。メールアドレスなども誰でも見られるようになります。
+- 掲載をやめるときは、回答シートの掲載可否を「掲載しない」に変えます。「公開用」シートは直接編集しません。
+
 ## 手元で確認する
 
 Ruby が必要です。
