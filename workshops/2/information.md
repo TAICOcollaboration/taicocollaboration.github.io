@@ -4,6 +4,12 @@ title: Information
 
 # Information
 
+## 会場へのアクセス
+
+海洋研究開発機構・横浜研究所　三好記念講堂
+
+- [横浜研究所へのアクセス（海洋研究開発機構のサイト）](https://www.jamstec.go.jp/j/about/access/yokohama.html)
+
 ## 懇親会
 
 - 3月25日（木）18時予定
