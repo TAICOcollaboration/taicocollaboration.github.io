@@ -60,10 +60,6 @@
   <footer class="site-footer">
     <ul>
       <li><a href="{{ '/' | relative_url }}">TAICO Collaboration</a></li>
-      {%- assign all = site.pages | where_exp: "p", "p.workshop" | sort: "workshop" | reverse %}
-      {%- for w in all %}
-      <li><a href="{{ w.url | relative_url }}">{{ w.title }}</a></li>
-      {%- endfor %}
     </ul>
     <img src="{{ '/assets/images/logo-square.png' | relative_url }}" alt="" width="80" height="80">
   </footer>
