@@ -3,7 +3,7 @@ title: 第2回TAICOワークショップ
 workshop: 2            # 回の番号（並び順に使用）
 upcoming: true         # 終了したらこの行を消す（「過去のワークショップ」に移ります）
 dates: 2027/03/25 - 03/26
-venue: 海洋研究開発機構・横浜研究所　三好記念講堂
+venue: 海洋研究開発機構・横浜研究所　三好記念講堂   # 一覧ページ用。変更時は下の「会場」も直す
 ---
 
 ## About
@@ -13,7 +13,7 @@ venue: 海洋研究開発機構・横浜研究所　三好記念講堂
 ## Schedule & Venue
 
 - 日程: {{ page.dates }}
-- 会場: {{ page.venue }}
+- 会場: 海洋研究開発機構・横浜研究所（[アクセス](https://www.jamstec.go.jp/j/about/access/yokohama.html)）　三好記念講堂
 
 ## Organizers
 
