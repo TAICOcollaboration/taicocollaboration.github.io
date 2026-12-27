@@ -1,6 +1,5 @@
 ---
-title: Invited Speakers   # タブ名
-heading: 招待講演者       # ページの見出し
+title: Speakers
 layout: participants
 redirect_from: /participants
 # speakers に上から順に書きます。

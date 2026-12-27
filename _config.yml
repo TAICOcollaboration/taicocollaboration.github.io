@@ -9,12 +9,12 @@ nav:
   - { title: Home, path: "" }
   - { title: Workshops, path: workshops/ }
 
-# 各回のワークショップのメニュー。タブ名は各ページの title が優先されます。
+# 各回のワークショップのメニュー（全回共通）
 workshop_nav:
   - { title: Home, path: "" }
   - { title: Registration, path: registration }
   - { title: Program, path: program }
-  - { title: Invited Speakers, path: participants }
+  - { title: Speakers, path: participants }
   - { title: Information, path: information }
 
 # 旧URL（/program など）を第1回のページへ転送する
