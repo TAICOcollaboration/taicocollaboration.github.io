@@ -9,7 +9,7 @@ nav:
   - { title: Home, path: "" }
   - { title: Workshops, path: workshops/ }
 
-# 各回のワークショップのメニュー（全回共通）
+# 各回のワークショップのメニュー。タブ名は各ページの title が優先されます。
 workshop_nav:
   - { title: Home, path: "" }
   - { title: Registration, path: registration }

@@ -49,7 +49,13 @@
       <ul>
         {%- for item in nav %}
         {%- if ws %}{% assign url = base | append: item.path %}{% else %}{% assign url = item.path | prepend: "/" %}{% endif %}
-        <li><a href="{{ url | relative_url }}"{% if url == current %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- assign label = item.title %}
+        {%- if ws and item.path != "" %}
+          {%- assign file = url | append: ".html" %}
+          {%- assign target = site.pages | where: "url", file | first %}
+          {%- if target.title %}{% assign label = target.title %}{% endif %}
+        {%- endif %}
+        <li><a href="{{ url | relative_url }}"{% if url == current %} aria-current="page"{% endif %}>{{ label }}</a></li>
         {%- endfor %}
       </ul>
     </nav>
