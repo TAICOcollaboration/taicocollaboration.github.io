@@ -8,6 +8,7 @@ title: Information
 
 - 3月25日（木）18時予定
 - 会費 5,000円程度
+- 参加登録は[こちら]({{ '/workshops/2/registration' | relative_url }})
 
 ## 宿泊
 
