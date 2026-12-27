@@ -14,7 +14,7 @@ workshop_nav:
   - { title: Home, path: "" }
   - { title: Registration, path: registration }
   - { title: Program, path: program }
-  - { title: Participants, path: participants }
+  - { title: Invited Speakers, path: participants }
   - { title: Information, path: information }
 
 # 旧URL（/program など）を第1回のページへ転送する

@@ -1,5 +1,5 @@
 ---
-title: Participants
+title: Invited Speakers
 layout: participants
 redirect_from: /participants
 # speakers に上から順に書きます。
