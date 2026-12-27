@@ -1,13 +1,7 @@
 ---
 layout: default
 ---
-{%- comment -%} attendees_csv の行があるページだけ、招待講演者とは別に「参加者」の欄を出す {%- endcomment -%}
-{%- if page.attendees_csv == nil %}
 <h1>招待講演者</h1>
-{%- else %}
-<h1>Participants</h1>
-<h2>招待講演者</h2>
-{%- endif %}
 {%- if page.speakers.size > 0 %}
 <table>
   <thead>
@@ -21,23 +15,5 @@ layout: default
 </table>
 {%- else %}
 <p>準備中です。</p>
-{%- endif %}
-{%- if page.attendees_csv != nil %}
-<h2>参加者</h2>
-{%- if page.attendees_csv == "" %}
-<p>準備中です。</p>
-{%- else %}
-<div id="attendees" data-csv="{{ page.attendees_csv | escape }}">
-  <p role="status">読み込み中です…</p>
-  <noscript><p>参加者一覧の表示にはJavaScriptが必要です。</p></noscript>
-  <table hidden>
-    <thead>
-      <tr><th scope="col">Name</th><th scope="col">Affiliation</th></tr>
-    </thead>
-    <tbody></tbody>
-  </table>
-</div>
-<script src="{{ '/assets/participants.js' | relative_url }}" defer></script>
-{%- endif %}
 {%- endif %}
 {{ content }}
