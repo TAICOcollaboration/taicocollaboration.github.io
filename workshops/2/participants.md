@@ -1,5 +1,5 @@
 ---
-title: Invited Speakers
+title: Speakers
 layout: participants
 # speakers に上から順に書きます。
 # 例:
